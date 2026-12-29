@@ -12,6 +12,20 @@ local select, pairs = select, pairs
 local PlaySound = PlaySound
 local CreateFrame, UIParent = CreateFrame, UIParent
 
+-- The classic global SetDesaturation() does not exist on the retail engine that
+-- World of Warcraft: Forever runs on, and calling it crashes the whole config
+-- window at the first checkbox: shadow it with a local that falls back to the
+-- texture methods there (all call sites below resolve to this local)
+local SetDesaturation = SetDesaturation or function(texture, desaturate)
+	if texture then
+		if texture.SetDesaturated then
+			texture:SetDesaturated(desaturate);
+		elseif texture.SetDesaturation then
+			texture:SetDesaturation(desaturate and 1 or 0);
+		end
+	end
+end
+
 --[[-----------------------------------------------------------------------------
 Support functions
 -------------------------------------------------------------------------------]]

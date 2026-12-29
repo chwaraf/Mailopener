@@ -110,8 +110,11 @@ end
 local PAGER_PATTERNS = { "Prev", "Back", "Next", "Forward", "Arrow", "Pager" };
 
 -- Frames that are never pager arrows: our own widgets, Postal's mail buttons (the
--- addon MailOpener integrates with) and the mail rows plus their attachment icons
-local SKIP_PATTERNS = { "MailOpener", "Postal", "Item" };
+-- addon MailOpener integrates with), the mail rows plus their attachment icons,
+-- and the window chrome - the mailbox tabs and the close button also sit side by
+-- side and must never be mistaken for the pager (that places the button at the
+-- top left of the window)
+local SKIP_PATTERNS = { "MailOpener", "Postal", "Item", "Tab", "Close" };
 
 local function hasPattern(name, patterns)
 	for _, pattern in ipairs(patterns) do
